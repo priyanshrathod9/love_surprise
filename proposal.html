@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins',sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            overflow-x: hidden;
+            background: linear-gradient(135deg,#ff758c,#ff7eb3);
+            color: white;
+        }
+
+        /* Floating Hearts */
+        .heart {
+            position: fixed;
+            bottom: -20px;
+            color: white;
+            animation: floatUp linear infinite;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            from {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            to {
+                transform: translateY(-120vh) rotate(360deg);
+            }
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: clamp(2rem,6vw,4rem);
+            margin-bottom: 20px;
+            animation: fadeIn 2s ease;
+        }
+
+        p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            line-height: 1.8;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: 0.3s;
+        }
+
+            .btn:hover {
+                transform: scale(1.1);
+            }
+
+        .next {
+            background: white;
+            color: #ff4f81;
+        }
+
+        .gallery {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .card {
+            width: 250px;
+            height: 180px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            padding: 15px;
+        }
+
+        .proposal {
+            position: relative;
+        }
+
+        .buttons {
+            margin-top: 40px;
+        }
+
+        #yes {
+            background: white;
+            color: #ff4f81;
+        }
+
+        #no {
+            background: #ff2e63;
+            color: white;
+        }
+
+        .result {
+            margin-top: 30px;
+            font-size: 2rem;
+            display: none;
+            animation: fadeIn 1s ease;
+        }
+
+        @media(max-width:768px) {
+            p {
+                font-size: 1rem;
+            }
+
+            .card {
+                width: 90%;
+                max-width: 300px;
+            }
+
+            .btn {
+                padding: 12px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section id="home">
+        <h1>❤️ Hey Beautiful ❤️</h1>
+
+        <p>
+            I made something special just for you...
+            because some feelings are too beautiful
+            to be expressed in ordinary words.
+        </p>
+
+        <button class="btn next" onclick="scrollToSection('memories')">
+            Continue ➜
+        </button>
+    </section>
+
+    <section id="memories">
+        <h1>✨ Our Story ✨</h1>
+
+        <p>
+            Every smile, every conversation, every moment
+            spent with you became a memory I never want to lose.
+        </p>
+
+        <div class="gallery">
+            <div class="card">📸 First Meeting</div>
+            <div class="card">😊 Beautiful Smile</div>
+            <div class="card">💖 Favorite Memory</div>
+        </div>
+
+        <button class="btn next" onclick="scrollToSection('message')">
+            Next ❤️
+        </button>
+    </section>
+
+    <section id="message">
+        <h1>💌 A Message For You</h1>
+
+        <p>
+            You entered my life unexpectedly,
+            but somehow became one of the most important people in it.
+            <br><br>
+
+            Your smile brightens my day.
+            Your presence makes everything feel better.
+            <br><br>
+
+            And today, I want to tell you something
+            that has been in my heart for a long time...
+        </p>
+
+        <button class="btn next" onclick="scrollToSection('proposal')">
+            Read More ❤️
+        </button>
+    </section>
+
+    <section id="proposal" class="proposal">
+        <h1>🌹 Will You Be My Girlfriend? 🌹</h1>
+
+        <p>
+            I promise to respect you, support you,
+            make you laugh, and cherish every moment with you.
+        </p>
+
+        <div class="buttons">
+            <button id="yes" class="btn">YES ❤️</button>
+            <button id="no" class="btn">NO 😅</button>
+        </div>
+
+        <div class="result" id="result">
+            🎉 YAYYY! You just made me the happiest person alive! ❤️
+        </div>
+    </section>
+
+    <script>
+
+// Floating Hearts
+function createHeart(){
+    const heart = document.createElement("div");
+
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (Math.random()*25 + 15) + "px";
+    heart.style.animationDuration = (Math.random()*5 + 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },10000);
+}
+
+setInterval(createHeart,300);
+
+// Smooth Scroll
+function scrollToSection(id) {
+    const section = document.getElementById(id);
+
+    if (section) {
+        section.scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+}
+
+// YES Button
+document.getElementById("yes")!.addEventListener("click", () => {
+
+    document.getElementById("result")!.style.display = "block";
+
+    for (let i = 0; i < 60; i++) {
+        setTimeout(createHeart, i * 50);
+    }
+});
+
+    
+
+    
+
+// NO Button Escape
+const noBtn = document.getElementById("no");
+
+if (noBtn) {
+    noBtn.addEventListener("mouseover", () => {
+
+        const x = Math.random() *
+            (window.innerWidth - noBtn.offsetWidth);
+
+        const y = Math.random() *
+            (window.innerHeight - noBtn.offsetHeight);
+
+        noBtn.style.position = "fixed";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+}
+
+    </script>
+
+</body>
+</html>
